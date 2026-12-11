@@ -50,7 +50,8 @@ namespace Data_Hospital.Configurations
                     Specialty = "Cardiology",
                     Email="johnsmith@abv.bg",
                     PhoneNumber = "0888 123 456",
-                    HospitalId = 1
+                    HospitalId = 1,
+                    IsAccepted = true
                 },
                new Doctor
                {
@@ -60,7 +61,8 @@ namespace Data_Hospital.Configurations
                    Specialty = "Neurology",
                    Email = "kirlimanolov@abv.bg",
                    PhoneNumber = "0888 123 457",
-                   HospitalId = 2
+                   HospitalId = 2,
+                   IsAccepted = true
                },
                 new Doctor
                 {
@@ -70,7 +72,8 @@ namespace Data_Hospital.Configurations
                     Specialty = "Dermatology",
                     Email = "petarjohnson@abv.bg",
                     PhoneNumber = "0888 123 459",
-                    HospitalId = 3
+                    HospitalId = 3,
+                    IsAccepted = true
                 }
             );
         }

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Data_Hospital.Configurations
 {
-    public static class IdentitySeder
+    public static class IdentitySeeder
     {
         public static async Task SeedRolesAsync(RoleManager<IdentityRole<Guid>> roleManager)
         {
@@ -45,6 +45,13 @@ namespace Data_Hospital.Configurations
                 if (!result.Succeeded)
                 {
                     throw new Exception("Failed to create admin user");
+                }
+
+                var roleResult = await usermanager.AddToRoleAsync(user, "Admin");
+
+                if (!roleResult.Succeeded)
+                {
+                    throw new Exception("Failed to assign admin role to user");
                 }
             }
             else if(!await usermanager.IsInRoleAsync(user, "Admin"))

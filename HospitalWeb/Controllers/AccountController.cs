@@ -1,12 +1,14 @@
 ﻿using Data_Hospital.Entities;
 using HospitalWeb.ViewModels.User;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Microsoft.AspNetCore.Authorization;
 
 namespace HospitalWeb.Controllers
 {
-    public class AccountController:Controller
+    public class AccountController : Controller
     {
         private readonly SignInManager<User> signInManager;
         private readonly UserManager<User> userManager;
@@ -78,7 +80,7 @@ namespace HospitalWeb.Controllers
             {
                 return RedirectToAction("Login");
             }
-            
+
             foreach (var error in result.Errors)
             {
                 ModelState.AddModelError("", error.Description);
@@ -94,6 +96,13 @@ namespace HospitalWeb.Controllers
         {
             await signInManager.SignOutAsync();
             return RedirectToAction("Login", "Account");
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            return View();
         }
     }
 }
